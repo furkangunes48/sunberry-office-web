@@ -37,9 +37,9 @@
     var canvas = document.querySelector("#unity-canvas");
     var config = {
       arguments: [],
-      dataUrl: "Build/1d9a6e16a742edbe89fbb579d942d916.data.unityweb",
-      frameworkUrl: "Build/cd2803485bfbdc8d0c2c42433c5a6a8f.framework.js.unityweb",
-      codeUrl: "Build/3f4bad1cb2aa063df5de20da9f640e90.wasm.unityweb",
+      dataUrl: "Build/5c7ac70bc176039f69398ae3115860f8.data.unityweb",
+      frameworkUrl: "Build/5aa5ca17122bf5cae200674ec372aa18.framework.js.unityweb",
+      codeUrl: "Build/d9590fbfae81538de33537eb156186e3.wasm.unityweb",
       streamingAssetsUrl: "StreamingAssets",
       companyName: "Sunberry",
       productName: "Sunberry Office",
@@ -59,7 +59,7 @@
       sync();
     }
     var script = document.createElement("script");
-    script.src = "Build/ea34310f2b55d94a8c1b87bc9cdca4f5.loader.js";
+    script.src = "Build/05bf4dac9101273f62908ee07db2c8e1.loader.js";
     script.onload = function () {
       createUnityInstance(canvas, config, function (p) {
         document.querySelector("#fill").style.width = Math.round(p * 100) + "%";
