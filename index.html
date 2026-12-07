@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Sunberry Office</title>
+  <link rel="icon" href="icon.png">
+  <style>
+    html, body { margin: 0; height: 100%; background: #1d2b26; overflow: hidden; touch-action: none; }
+    body { display: flex; align-items: center; justify-content: center; font-family: system-ui, sans-serif; }
+    /* Bilgisayarda: ekran yüksekliğine sığan dikey, telefon oranında (9:19) alan. Telefonda: tam ekran. */
+    #frame { position: relative; height: 100vh; height: 100dvh; aspect-ratio: 9 / 19; max-width: 100vw; background: #f4efe6; }
+    @media (max-aspect-ratio: 9/19), (pointer: coarse) and (orientation: portrait) {
+      #frame { width: 100vw; height: 100vh; height: 100dvh; aspect-ratio: auto; }
+    }
+    #unity-canvas { width: 100%; height: 100%; display: block; outline: none; }
+    #loading { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: #f4efe6; color: #1d2b26; }
+    #loading img { width: 112px; height: 112px; border-radius: 24px; }
+    #bar { width: 60%; height: 10px; border-radius: 5px; background: #d8d0c2; overflow: hidden; }
+    #fill { width: 0; height: 100%; background: #1f7a5c; transition: width .2s; }
+    #msg { font-size: 15px; opacity: .75; text-align: center; padding: 0 24px; }
+  </style>
+</head>
+<body>
+  <div id="frame">
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+    <div id="loading">
+      <img src="icon.png" alt="">
+      <div id="bar"><div id="fill"></div></div>
+      <div id="msg">Sunberry Office yükleniyor…</div>
+    </div>
+  </div>
+  <script>
+    var canvas = document.querySelector("#unity-canvas");
+    var config = {
+      arguments: [],
+      dataUrl: "Build/ee4ffc12c89a097b9f66e0c9c3d5723d.data.unityweb",
+      frameworkUrl: "Build/e85af5fcbeb5e2b17971c5f8daba3153.framework.js.unityweb",
+      codeUrl: "Build/18974734b4a971e0eaec4272c6fe76cd.wasm.unityweb",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "Sunberry",
+      productName: "Sunberry Office",
+      productVersion: "0.1.0",
+      matchWebGLToCanvasSize: true,
+      autoSyncPersistentDataPath: true,   // kayıt klasörü değişince tarayıcı deposuna kendiliğinden yazılır
+    };
+    var script = document.createElement("script");
+    script.src = "Build/bf8e55a443c30da88920d1d519bcf1f5.loader.js";
+    script.onload = function () {
+      createUnityInstance(canvas, config, function (p) {
+        document.querySelector("#fill").style.width = Math.round(p * 100) + "%";
+      }).then(function (instance) {
+        document.querySelector("#loading").style.display = "none";
+        window.unityInstance = instance;
+      }).catch(function (e) {
+        document.querySelector("#msg").textContent = "Oyun açılamadı: " + e;
+      });
+    };
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>
